@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>천루 · 포트폴리오</title>
+  <style>
+    /* ============ 基础与配色（奶油色 + 深绿色） ============ */
+    :root {
+      --cream: #f7f1e3;
+      --cream-soft: #fbf6ec;
+      --card: #fffdf8;
+      --green-dark: #1e4d3b;
+      --green: #2c5f4a;
+      --green-soft: #dce8dd;
+      --green-line: #b9d0bf;
+      --ink: #2b2b26;
+      --ink-soft: #6b675c;
+      --wood: #c99a6a;
+      --accent: #b8743c;
+      --shadow: 0 10px 28px rgba(30, 77, 59, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR",
+        "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.4vw, 34px);
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--ink-soft);
+      margin-bottom: 34px;
+      max-width: 640px;
+    }
+
+    /* ============ 顶部导航 ============ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 241, 227, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--green-line);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 18px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      display: inline-block;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--green-dark);
+      border-bottom-color: var(--green-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1.5px solid var(--green-line);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 20px;
+      height: 2px;
+      background: var(--green-dark);
+      border-radius: 2px;
+    }
+
+    /* ============ 自我介绍 Hero ============ */
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 46px);
+      color: var(--green-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .ko { font-size: 0.6em; color: var(--ink-soft); font-weight: 600; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 18px 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .hero-meta strong { color: var(--ink); }
+
+    .hero-intro {
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--green-line);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--green-dark); color: #fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--green); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+    }
+    .btn-outline:hover, .btn-outline:focus-visible { background: var(--green-soft); }
+
+    /* ============ 插画区（.scene-motion） ============ */
+    .scene-col { display: flex; flex-direction: column; align-items: center; }
+
+    .scene-motion {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream-soft);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .scene-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: center;
+      max-width: 360px;
+    }
+
+    .motion-controls { margin-top: 12px; }
+
+    .motion-controls .btn-outline {
+      padding: 8px 16px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    /* ============ 项目卡片 ============ */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-card .p-index {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      color: var(--green-dark);
+      line-height: 1.45;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .card-tags .tag { font-size: 12px; padding: 4px 10px; }
+
+    .detail-btn {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0;
+      border-bottom: 2px solid var(--green-dark);
+      padding-bottom: 2px;
+    }
+    .detail-btn:hover, .detail-btn:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ============ 技能 ============ */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .skill-item {
+      background: var(--card);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .skill-item .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .skill-bar {
+      height: 10px;
+      background: var(--green-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-bar > i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .skill-note { margin-top: 18px; color: var(--ink-soft); font-size: 14px; }
+
+    /* ============ 活动记录 ============ */
+    .timeline { display: flex; flex-direction: column; gap: 22px; }
+
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--green-line);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+    }
+
+    .timeline-date {
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 15px;
+    }
+
+    .timeline-org { font-size: 13px; color: var(--accent); margin-top: 4px; }
+
+    .timeline-body h3 { font-size: 17px; margin-bottom: 6px; color: var(--ink); }
+    .timeline-body p { font-size: 14px; color: var(--ink-soft); }
+
+    /* ============ 联系方式 ============ */
+    .contact-card {
+      background: var(--green-dark);
+      color: #f7f1e3;
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-card h2 { font-size: 24px; margin-bottom: 10px; }
+    .contact-card p { color: #d8e4dc; }
+
+    .contact-list { display: flex; flex-direction: column; gap: 16px; align-self: center; }
+
+    .contact-list a, .contact-list span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .contact-list .ci {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 28px 0 36px;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    /* ============ 详情弹窗 ============ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 45, 38, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 32px 30px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--green-line);
+      background: var(--cream-soft);
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--green-dark);
+    }
+
+    .modal-close:hover, .modal-close:focus-visible { background: var(--green-soft); }
+
+    .modal .p-index { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 0.1em; }
+
+    .modal h3 { font-size: 22px; color: var(--green-dark); margin: 8px 0 18px; padding-right: 30px; }
+
+    .modal-section { margin-bottom: 18px; }
+
+    .modal-section h4 {
+      font-size: 14px;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    .modal-section p { font-size: 14.5px; color: var(--ink-soft); }
+
+    /* ============ 响应式 ============ */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      /* 手机上将插画放在文字下方 */
+      .scene-col { order: 2; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .contact-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: flex; }
+
+      nav {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--cream-soft);
+        border-bottom: 1px solid var(--green-line);
+        display: none;
+      }
+
+      nav.open { display: block; }
+
+      nav ul { flex-direction: column; gap: 0; padding: 8px 4%; }
+
+      nav a {
+        display: block;
+        padding: 14px 6px;
+        border-bottom: 1px solid var(--green-line);
+      }
+
+      section { padding: 52px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#about" class="logo"><span class="logo-dot"></span>Cheon Lu · Portfolio</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#skills">역량</a></li>
+          <li><a href="#journey">활동</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ 自我介绍 ============ -->
+  <section class="hero" id="about">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="hero-badge">🎓 가톨릭대학교 경영정보학과 · 경영정보 전공</span>
+        <h1>천루 <span class="ko">Cheon Lu</span></h1>
+        <div class="hero-meta">
+          <span>이름 <strong>천루</strong></span>
+          <span>나이 <strong>21세</strong></span>
+          <span>성별 <strong>여성</strong></span>
+        </div>
+        <p class="hero-intro">
+          안녕하세요. 경영정보학과를 재학 중인 천루입니다. 데이터 분석과 전자상거래 비즈니스에 관심이 있으며,
+          목표 기업은 중국 알리바바 그룹 홀딩스(阿里巴巴集团控股有限公司)입니다.
+          실무 역량을 쌓기 위해 중국 기업에서 인턴십을 수행했습니다.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">데이터 분석</span>
+          <span class="tag">Excel</span>
+          <span class="tag">한국어 · 중국어 · 영어</span>
+        </div>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-outline">연락하기</a>
+        </div>
+      </div>
+
+      <!-- 插画：独立 .scene-motion 元素，内联 SVG -->
+      <div class="scene-col">
+        <div class="scene-motion" id="sceneMotion" role="img"
+             aria-label="이중 모니터와 책상, 식물, 머그잔이 있는 데이터 작업실 일러스트">
+          <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+            <!-- 배경 -->
+            <rect x="0" y="0" width="480" height="360" rx="18" fill="#fbf6ec"/>
+
+            <!-- 뒤쪽 책장 -->
+            <rect x="36" y="70" width="92" height="150" rx="8" fill="#e9dcc4"/>
+            <rect x="46" y="86" width="10" height="34" fill="#2c5f4a"/>
+            <rect x="60" y="92" width="10" height="28" fill="#b8743c"/>
+            <rect x="74" y="82" width="10" height="38" fill="#c99a6a"/>
+            <rect x="46" y="138" width="10" height="30" fill="#1e4d3b"/>
+            <rect x="60" y="132" width="10" height="36" fill="#b9d0bf"/>
+            <rect x="74" y="140" width="10" height="28" fill="#b8743c"/>
+
+            <!-- 그림자 -->
+            <ellipse cx="240" cy="300" rx="170" ry="18" fill="#1e4d3b" opacity="0.10"/>
+
+            <!-- 이중 모니터 -->
+            <rect x="150" y="96" width="120" height="86" rx="10" fill="#1e4d3b"/>
+            <rect x="160" y="106" width="100" height="66" rx="4" fill="#fffdf8"/>
+            <!-- 왼屏: 꺾은선 그래프 -->
+            <polyline points="168,158 184,140 200,148 216,124 232,132 252,112"
+                      fill="none" stroke="#2c5f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="252" cy="112" r="4" fill="#b8743c"/>
+
+            <rect x="278" y="106" width="118" height="76" rx="10" fill="#2c5f4a"/>
+            <rect x="288" y="116" width="98" height="56" rx="4" fill="#fffdf8"/>
+            <!-- 오른屏: 막대 그래프 -->
+            <rect x="298" y="146" width="12" height="20" fill="#b9d0bf"/>
+            <rect x="316" y="136" width="12" height="30" fill="#2c5f4a"/>
+            <rect x="334" y="128" width="12" height="38" fill="#b8743c"/>
+            <rect x="352" y="140" width="12" height="26" fill="#b9d0bf"/>
+
+            <!-- 모니터 받침대 -->
+            <rect x="204" y="182" width="14" height="20" fill="#1e4d3b"/>
+            <rect x="186" y="200" width="50" height="8" rx="4" fill="#1e4d3b"/>
+
+            <!-- 책상 (나무) -->
+            <rect x="110" y="210" width="270" height="18" rx="6" fill="#c99a6a"/>
+            <rect x="126" y="228" width="12" height="62" fill="#b88256"/>
+            <rect x="352" y="228" width="12" height="62" fill="#b88256"/>
+
+            <!-- 식물 (화분 + 잎) -->
+            <rect x="366" y="216" width="34" height="30" rx="5" fill="#b8743c"/>
+            <path d="M383 216 C372 196 366 188 360 180 C374 184 380 194 383 204 C386 192 394 182 406 178 C400 190 394 200 383 216 Z" fill="#2c5f4a"/>
+
+            <!-- 머그잔 -->
+            <rect x="126" y="192" width="26" height="22" rx="5" fill="#fffdf8" stroke="#b9d0bf" stroke-width="2"/>
+            <path d="M152 197 h8 a6 6 0 0 1 0 12 h-8" fill="none" stroke="#b9d0bf" stroke-width="2"/>
+
+            <!-- 의자 -->
+            <rect x="196" y="232" width="56" height="52" rx="12" fill="#2c5f4a"/>
+
+            <!-- 인물 (둥근 여성 캐릭터) -->
+            <circle cx="224" cy="168" r="26" fill="#f3d3b8"/>
+            <!-- 머리카락 -->
+            <path d="M198 166 C196 146 210 138 224 138 C240 138 252 148 250 168 C246 158 236 154 224 154 C212 154 202 158 198 166 Z" fill="#4a3527"/>
+            <!-- 눈 -->
+            <circle cx="216" cy="170" r="2.6" fill="#2b2b26"/>
+            <circle cx="232" cy="170" r="2.6" fill="#2b2b26"/>
+            <!-- 입 -->
+            <path d="M219 179 q5 5 10 0" fill="none" stroke="#b8743c" stroke-width="2" stroke-linecap="round"/>
+            <!-- 몸통 (녹색 상의) -->
+            <path d="M198 200 C198 188 210 182 224 182 C238 182 250 188 250 200 L250 236 L198 236 Z" fill="#2c5f4a"/>
+            <!-- 팔 -->
+            <path d="M200 204 C188 210 182 218 180 226" fill="none" stroke="#2c5f4a" stroke-width="10" stroke-linecap="round"/>
+            <path d="M248 204 C260 210 266 218 268 226" fill="none" stroke="#2c5f4a" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="scene-note">
+          데이터로 아이디어를 키우는 작업실입니다. 이중 모니터로 분석하고 기록하며,
+          식물처럼 결과물을 조금씩 성장시키는 모습을 상징합니다.
+        </p>
+        <div class="motion-controls">
+          <button class="btn btn-outline" id="toggleMotion" aria-pressed="false">애니메이션 일시정지</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 프로젝트 ============ -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-tag">PROJECTS</span>
+      <h2 class="section-title">프로젝트 3건</h2>
+      <p class="section-desc">각 프로젝트는 문제 상황, 본인의 역할, 사용한 도구와 방법, 그리고 결과와 배움을 정리했습니다. “상세 보기”를 눌러 내용을 확인할 수 있습니다.</p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="p-index">PROJECT 01</span>
+          <h3>캠퍼스 전력 수요 예측 모델</h3>
+          <p>캠퍼스 건물의 시간대별 전력 사용량을 분석하고, 피크 사용 구간을 예측하는 데이터 분석 프로젝트입니다.</p>
+          <div class="card-tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">시계열</span>
+          </div>
+          <button class="detail-btn" data-project="p1" aria-haspopup="dialog">상세 보기 →</button>
+        </article>
+
+        <article class="project-card">
+          <span class="p-index">PROJECT 02</span>
+          <h3>전자상거래 사용자 행동 분석</h3>
+          <p>이커머스 플랫폼의 세션 흐름과 전환율을 살펴보고, 이용 이탈 구간을 도출하여 개선 우선순위를 제안한 프로젝트입니다.</p>
+          <div class="card-tags">
+            <span class="tag">SQL</span><span class="tag">데이터 시각화</span><span class="tag">A/B 분석</span>
+          </div>
+          <button class="detail-btn" data-project="p2" aria-haspopup="dialog">상세 보기 →</button>
+        </article>
+
+        <article class="project-card">
+          <span class="p-index">PROJECT 03</span>
+          <h3>생활가전 재고·판매 데이터 분석</h3>
+          <p>소형 가전 카테고리의 재고 회전율과 계절별 판매 추이를 정리하고, 재고 부족·과잉 구간을 식별한 실무형 분석 프로젝트입니다.</p>
+          <div class="card-tags">
+            <span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">피벗 테이블</span>
+          </div>
+          <button class="detail-btn" data-project="p3" aria-haspopup="dialog">상세 보기 →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 역량 ============ -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-tag">SKILLS</span>
+      <h2 class="section-title">보유 역량</h2>
+      <p class="section-desc">수업과 실습, 인턴십을 통해 사용해 본 도구와 언어입니다.</p>
+
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-head"><span>Python (Pandas / 데이터 전처리)</span><span>상</span></div>
+          <div class="skill-bar"><i style="width: 75%"></i></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>SQL (조회·집계·조인)</span><span>중상</span></div>
+          <div class="skill-bar"><i style="width: 70%"></i></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Excel · 피벗 테이블 · 보고서 정리</span><span>상</span></div>
+          <div class="skill-bar"><i style="width: 78%"></i></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>데이터 시각화 · 비즈니스 리포트</span><span>중</span></div>
+          <div class="skill-bar"><i style="width: 62%"></i></div>
+        </div>
+      </div>
+      <p class="skill-note">언어: 한국어, 중국어(모국어 수준), 영어(업무 소통 가능)</p>
+    </div>
+  </section>
+
+  <!-- ============ 활동 기록 ============ -->
+  <section id="journey">
+    <div class="container">
+      <span class="section-tag">JOURNEY</span>
+      <h2 class="section-title">활동 기록</h2>
+      <p class="section-desc">인턴십과 학습 활동을 시간 순서대로 정리했습니다.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div>
+            <div class="timeline-date">2026.03 – 2026.06</div>
+            <div class="timeline-org">중국 公牛集团有限公司 (BULL GROUP)</div>
+          </div>
+          <div class="timeline-body">
+            <h3>인턴십 · 실무 데이터 지원</h3>
+            <p>제품 판매 데이터를 정리하고 카테고리별 집계표를 작성했습니다. Excel과 SQL로 기초 데이터를 가공하며 실무 보고서 작성 흐름을 익혔습니다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <div class="timeline-date">2026.07 – 2026.08</div>
+            <div class="timeline-org">중국 宁波方太厨具有限公司 (FOTILE)</div>
+          </div>
+          <div class="timeline-body">
+            <h3>인턴십 · 고객·판매 기록 정리</h3>
+            <p>주방가전 카테고리의 판매 기록과 고객 문의 내용을 분류하고, 계절별 수요 변화를 요약했습니다. 현업 담당자의 지시에 따라 자료를 가공하고 공유했습니다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <div class="timeline-date">학내 활동</div>
+            <div class="timeline-org">데이터 분석 학습 그룹</div>
+          </div>
+          <div class="timeline-body">
+            <h3>스터디 그룹 · 공동 실습</h3>
+            <p>함께 데이터 세트를 다루고 분석 결과를 발표하는 학습 모임에 참여했습니다. 문제 정의부터 결과 공유까지 팀으로 진행하는 과정을 경험했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 연락처 ============ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <h2>함께 이야기 나누고 싶습니다.</h2>
+          <p>포트폴리오에 대해 궁금한 점이 있으시면 아래 연락처로 언제든지 문의해 주세요.</p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:15558275323@163.com">
+            <span class="ci">✉️</span>15558275323@163.com
+          </a>
+          <span>
+            <span class="ci">📞</span>010-7617-5931
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      본 포트폴리오의 프로젝트·활동 내용은 수업 연습용으로 일부 구성된 가상 사례입니다.
+    </div>
+  </footer>
+
+  <!-- ============ 상세 보기 모달 ============ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+      <span class="p-index" id="modalIndex"></span>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============ 1. 모바일 메뉴 토글 ============ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // 모바일에서 메뉴 링크 클릭 시 메뉴 닫기
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ============ 2. 프로젝트 상세 모달 ============ */
+    const projectDetails = {
+      p1: {
+        index: 'PROJECT 01',
+        title: '캠퍼스 전력 수요 예측 모델',
+        sections: [
+          { h: '문제와 역할', p: '캠퍼스 건물에서 피크 시간대 전력 사용량을 예측해 효율적인 운영 방안을 마련할 필요가 있었습니다. 저는 데이터 수집·전처리와 시계열 모델링 단계를 맡았습니다.' },
+          { h: '방법과 결과', p: 'Python과 Pandas로 일별·시간대별 사용량을 정리하고, 기온·요일 변수를 반영한 시계열 회귀 모델을 비교했습니다. 피크 구간 예측 오차율을 개선하고 절감 가능 구간을 도출했습니다.' },
+          { h: '배움과 근거', p: '데이터를 기반으로 의사결정을 뒷받침하는 흐름을 이해했습니다. 사용한 데이터 세트와 모델 비교 결과는 발표 자료로 정리해 둘 수 있습니다.' }
+        ]
+      },
+      p2: {
+        index: 'PROJECT 02',
+        title: '전자상거래 사용자 행동 분석',
+        sections: [
+          { h: '문제와 역할', p: '이커머스 플랫폼에서 전환율이 낮아지는 원인을 찾기 위해 사용자 세션 흐름을 분석했습니다. 저는 SQL로 행동 로그를 추출하고 세션 경로를 시각화하는 역할을 맡았습니다.' },
+          { h: '방법과 결과', p: 'SQL로 접속부터 구매까지의 세션을 묶고, 이탈이 집중되는 구간을 확인했습니다. 구간별 전환 지표를 비교해 개선 우선순위를 제안했습니다.' },
+          { h: '배움과 근거', p: '고객 여정 관점에서 데이터를 해석하는 연습이 되었습니다. 분석 대시보드와 지표 요약표를 산출물로 정리했습니다.' }
+        ]
+      },
+      p3: {
+        index: 'PROJECT 03',
+        title: '생활가전 재고·판매 데이터 분석',
+        sections: [
+          { h: '문제와 역할', p: '소형 가전 카테고리의 재고 회전율과 판매 추이를 파악해 재고 관리에 활용할 인사이트가 필요했습니다. 저는 Excel과 SQL로 데이터를 정리하고 카테고리별 매출을 요약했습니다.' },
+          { h: '방법과 결과', p: '피벗 테이블과 집계 쿼리로 계절별 수요를 비교하고, 재고 부족·과잉이 예상되는 구간을 식별했습니다. 판매 전략 제안 목록을 작성했습니다.' },
+          { h: '배움과 근거', p: '실무 데이터를 다루는 절차와 보고서 작성 기준을 익혔습니다. 집계표와 정리된 자료를 검토 가능한 형태로 보존했습니다.' }
+        ]
+      }
+    };
+
+    const overlay = document.getElementById('modalOverlay');
+    const modalIndex = document.getElementById('modalIndex');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+    let lastFocused = null;
+
+    function openModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      lastFocused = document.activeElement;
+      modalIndex.textContent = data.index;
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = data.sections
+        .map((s) => `<div class="modal-section"><h4>${s.h}</h4><p>${s.p}</p></div>`)
+        .join('');
+      overlay.classList.add('open');
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll('.detail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.project));
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+
+    /* ============ 3. .scene-motion 동적 효과 (프롬프트 3) ============ */
+    const scene = document.getElementById('sceneMotion');
+    const toggleBtn = document.getElementById('toggleMotion');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    let paused = false;
+    let rafId = null;
+    let startTs = performance.now();
+    let mouseX = 0;
+    let mouseY = 0;
+
+    // 터치 환경에서는 마우스 추적을 끔
+    if (finePointer) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+    }
+
+    function renderFrame(now) {
+      const t = (now - startTs) / 1000; // 초 단위
+      const cycle = 7;                   // 7초 주기
+      const floatY = reducedMotion || paused ? 0 : Math.sin((t / cycle) * Math.PI * 2) * 5; // ±5px
+      const scrollUp = reducedMotion || paused ? 0 : Math.min(window.scrollY, 20);       // 최대 20px 상향
+      const rotY = reducedMotion || paused || !finePointer ? 0 : mouseX * 4;             // 최대 4도
+      const rotX = reducedMotion || paused || !finePointer ? 0 : -mouseY * 4;
+
+      scene.style.transform =
+        `translateY(${floatY - scrollUp}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function startLoop() {
+      if (reducedMotion) return;
+      cancelAnimationFrame(rafId);
+      startTs = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function stopLoop() {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    // 일시정지 / 재개 버튼
+    toggleBtn.addEventListener('click', () => {
+      paused = !paused;
+      toggleBtn.textContent = paused ? '애니메이션 재개' : '애니메이션 일시정지';
+      toggleBtn.setAttribute('aria-pressed', String(paused));
+      if (paused) {
+        stopLoop();
+        scene.style.transform = 'none';
+      } else {
+        startLoop();
+      }
+    });
+
+    // 탭이 숨겨지면 애니메이션 중단, 다시 보이면 재개
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!paused && !reducedMotion) {
+        startLoop();
+      }
+    });
+
+    // 초기 시작
+    if (!reducedMotion) startLoop();
+  </script>
+</body>
+</html>
